@@ -27,7 +27,7 @@ const KIYO_PORTFOLIO = {
     {
       title: "Galeri Warna - 3D Virtual Gallery",
       badge: "3D Virtual Gallery",
-      url: "https://galeri-warna-sd.vercel.app",
+      url: "https://galeri-lukis-sd.vercel.app",
       cta: "Jelajah Ruang 3D Virtual Galeri",
       description:
         "Galeri Warna Virtual untuk menjelajahi hasil karya seniman lebih dekat langsung dari browser.",

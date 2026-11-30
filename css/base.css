@@ -109,14 +109,6 @@ body.dark-mode .btn-lets-talk:hover {
   color: #120E09;
 }
 
-/* Roda / starburst seal saat mode gelap */
-body.contrast-mode #starburstPolygon,
-body.dark-mode #starburstPolygon {
-  fill: #2A2118;
-  stroke: rgba(255, 160, 0, 0.45);
-  stroke-width: 1.5;
-}
-
 /* Marquee di mode gelap: ubah warna tulisan & bintangnya */
 body.contrast-mode .marquee-banner,
 body.dark-mode .marquee-banner {

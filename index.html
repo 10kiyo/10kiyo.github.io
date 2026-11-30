@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="css/navbar.css" />
   <link rel="stylesheet" href="css/hero.css" />
   <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/projects-collage.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
@@ -49,7 +50,6 @@
 
         <ul class="nav-links" id="navLinks">
           <li><a href="#home" class="nav-link active">Beranda</a></li>
-          <li><a href="#about" class="nav-link">Tentang</a></li>
           <li><a href="#qualifications" class="nav-link">Kualifikasi</a></li>
           <li><a href="#projects" class="nav-link">Proyek</a></li>
         </ul>
@@ -102,34 +102,10 @@
             <span class="title-dark">I'm</span>
             <span class="title-accent">Eki Yogawanto</span>
             <svg class="accent-spark" viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true">
-              <path d="M14 24C13 17 16 11 21 7" stroke="#18120B" stroke-width="2.6" stroke-linecap="round" />
               <path d="M17 26C22 22 28 21 33 23" stroke="#18120B" stroke-width="2.6" stroke-linecap="round" />
               <path d="M15 20C11 18 8 15 7 11" stroke="#FFA000" stroke-width="2.6" stroke-linecap="round" />
             </svg>
           </h1>
-
-          <a href="#projects" class="hire-seal" id="hireSeal" aria-label="Lihat Proyek Kiyo">
-            <svg class="seal-svg" viewBox="0 0 120 120">
-              <defs>
-                <path
-                  id="sealCirclePath"
-                  d="M 60, 24 a 36,36 0 1,1 0,72 a 36,36 0 1,1 0,-72"
-                />
-              </defs>
-              <polygon id="starburstPolygon" points="" fill="#18120B" />
-              <text class="seal-text" fill="#FFFFFF">
-                <textPath href="#sealCirclePath" startOffset="25%" text-anchor="middle">
-                  KIYO • WEB &amp; EDU •
-                </textPath>
-              </text>
-            </svg>
-            <span class="seal-center-btn">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#18120B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </span>
-          </a>
         </div>
 
         <p class="hero-subtitle">
@@ -209,12 +185,13 @@
           </div>
 
           <div class="skill-chips" id="skillChips">
+            <span class="chip-spark" aria-hidden="true">✦</span>
             <button type="button" class="chip chip-dark" data-skill="HTML5 & CSS3">HTML5 &amp; CSS3</button>
             <button type="button" class="chip chip-amber" data-skill="Tailwind CSS">Tailwind CSS</button>
-            <span class="chip-spark" aria-hidden="true">✦</span>
             <button type="button" class="chip chip-dark" data-skill="TypeScript / JS">TypeScript / JS</button>
             <button type="button" class="chip chip-dark" data-skill="Next.js / React">Next.js / React</button>
             <button type="button" class="chip chip-amber" data-skill="UI/UX & Desain">UI/UX &amp; Desain</button>
+            <span class="chip-spark" aria-hidden="true">✦</span>
           </div>
         </aside>
       </div>
@@ -253,11 +230,21 @@
       <!-- Bagian Konten di Bawah Hero (dimuat dari partials/sections.html) -->
       <div data-partial="partials/sections.html"></div>
     </main>
+
+    <footer class="site-footer" aria-label="Footer">
+      <div class="site-footer-inner">
+        <p class="site-footer-text">
+          <span class="footer-dot" aria-hidden="true">✦</span>
+          <strong>Kiyo • Eki Yogawanto</strong>
+          <span class="footer-sep" aria-hidden="true">•</span>
+          <span>&copy; 2026 Hak cipta dilindungi.</span>
+        </p>
+      </div>
+    </footer>
   </div>
 
   <script src="js/partials.js"></script>
   <script src="js/data.js"></script>
-  <script src="js/seal.js"></script>
   <script src="js/render.js"></script>
   <script src="js/ui.js"></script>
 </body>

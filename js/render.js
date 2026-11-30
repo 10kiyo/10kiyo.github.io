@@ -1,3 +1,7 @@
+function formatProjectTitle(title) {
+  return title.replace(/(SI[–-]TAQWA)/gi, '<span class="nowrap">$1</span>');
+}
+
 function renderKiyoSections() {
   const iconSvgMap = {
     Email:
@@ -37,7 +41,7 @@ function renderKiyoSections() {
           <article class="project-card">
             <div>
               <span class="project-badge">${item.badge}</span>
-              <h3>${item.title}</h3>
+              <h3>${formatProjectTitle(item.title)}</h3>
               <p>${item.description}</p>
             </div>
             <a href="${item.url}" target="_blank" rel="noreferrer" class="project-link">
