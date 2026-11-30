@@ -36,8 +36,8 @@ const KIYO_PORTFOLIO = {
   contacts: [
     {
       label: "Email",
-      handle: "ekiyogawanto@gmail.com",
-      url: "mailto:ekiyogawanto@gmail.com",
+      handle: "info@ekiyogawanto.my.id",
+      url: "mailto:info@ekiyogawanto.my.id",
     },
     {
       label: "LinkedIn",
