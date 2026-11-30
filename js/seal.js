@@ -1,12 +1,12 @@
-(function buildStarburstSeal() {
+function buildStarburstSeal() {
   const polygon = document.getElementById("starburstPolygon");
-  if (!polygon) return;
+  if (!polygon || polygon.dataset.built === "true") return;
 
   const cx = 60,
     cy = 60,
     pointsCount = 22,
-    outerR = 57,
-    innerR = 49;
+    outerR = 58,
+    innerR = 47;
   const coords = [];
 
   for (let i = 0; i < pointsCount * 2; i++) {
@@ -18,4 +18,9 @@
   }
 
   polygon.setAttribute("points", coords.join(" "));
-})();
+  polygon.dataset.built = "true";
+}
+
+buildStarburstSeal();
+document.addEventListener("DOMContentLoaded", buildStarburstSeal);
+document.addEventListener("partials:loaded", buildStarburstSeal);

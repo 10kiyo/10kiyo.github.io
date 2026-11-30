@@ -1,4 +1,4 @@
-(function renderKiyoSections() {
+function renderKiyoSections() {
   const iconSvgMap = {
     Email:
       '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
@@ -14,8 +14,10 @@
       '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
   };
 
+  if (typeof KIYO_PORTFOLIO === "undefined") return;
+
   const heroSocialIcons = document.getElementById("heroSocialIcons");
-  if (heroSocialIcons) {
+  if (heroSocialIcons && heroSocialIcons.dataset.rendered !== "true") {
     heroSocialIcons.innerHTML = KIYO_PORTFOLIO.contacts
       .map((c) => {
         const ext = c.url.startsWith("http")
@@ -24,10 +26,11 @@
         return `<a href="${c.url}" ${ext} class="social-btn" aria-label="${c.label} — ${c.handle}" title="${c.label} (${c.handle})">${iconSvgMap[c.label] || c.label[0]}</a>`;
       })
       .join("");
+    heroSocialIcons.dataset.rendered = "true";
   }
 
   const projectsGrid = document.getElementById("projectsGrid");
-  if (projectsGrid) {
+  if (projectsGrid && projectsGrid.dataset.rendered !== "true") {
     projectsGrid.innerHTML = KIYO_PORTFOLIO.projects
       .map(
         (item) => `
@@ -44,5 +47,10 @@
         `,
       )
       .join("");
+    projectsGrid.dataset.rendered = "true";
   }
-})();
+}
+
+renderKiyoSections();
+document.addEventListener("DOMContentLoaded", renderKiyoSections);
+document.addEventListener("partials:loaded", renderKiyoSections);
