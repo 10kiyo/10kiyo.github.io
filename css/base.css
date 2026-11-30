@@ -1,0 +1,135 @@
+:root {
+  --bg-cream: #FBF9F4;
+  --bg-grid: rgba(24, 18, 11, 0.03);
+  --ink-dark: #18120B;
+  --ink-muted: #5A534A;
+  --accent-amber: #FFA000;
+  --accent-amber-hover: #F29300;
+  --surface-white: #FFFFFF;
+  --border-soft: #E7E2D8;
+  --shadow-soft: 0 12px 32px rgba(24, 18, 11, 0.08);
+}
+
+body.contrast-mode,
+body.dark-mode {
+  --bg-cream: #120E09;
+  --bg-grid: rgba(255, 255, 255, 0.04);
+  --ink-dark: #FBF7EE;
+  --ink-muted: #C2B8A6;
+  --accent-amber: #FFA000;
+  --accent-amber-hover: #FFB32C;
+  --surface-white: #1C1610;
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 104px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-cream);
+  background-image:
+    linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+  background-size: 96px 96px;
+  color: var(--ink-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body.contrast-mode .cta-pill-group,
+body.dark-mode .cta-pill-group {
+  background: var(--surface-white);
+  border-color: var(--accent-amber);
+}
+
+body.contrast-mode .social-btn,
+body.dark-mode .social-btn,
+body.contrast-mode .chip-dark,
+body.dark-mode .chip-dark,
+body.contrast-mode .btn-circle-arrow,
+body.dark-mode .btn-circle-arrow {
+  background: #FBF7EE;
+  color: #120E09;
+}
+
+/* Efek hover tombol sosial media saat mode gelap */
+body.contrast-mode .social-btn:hover,
+body.dark-mode .social-btn:hover {
+  background: var(--accent-amber);
+  color: #120E09;
+  transform: translateY(-2px);
+}
+
+/* Pill kualifikasi saat mode gelap */
+body.contrast-mode .qualification-list a,
+body.dark-mode .qualification-list a {
+  background: #FBF7EE;
+  color: #120E09;
+}
+
+body.contrast-mode .qualification-list a:hover,
+body.dark-mode .qualification-list a:hover {
+  background: var(--accent-amber);
+  color: #120E09;
+}
+
+body.contrast-mode .bg-stripes path,
+body.dark-mode .bg-stripes path {
+  stroke: #241C13;
+}
+
+/* Pill di navbar saat mode gelap */
+body.contrast-mode .btn-lets-talk,
+body.dark-mode .btn-lets-talk {
+  background: var(--accent-amber);
+  color: #120E09;
+}
+
+body.contrast-mode .btn-lets-talk:hover,
+body.dark-mode .btn-lets-talk:hover {
+  background: var(--accent-amber-hover);
+  color: #120E09;
+}
+
+/* Roda / starburst seal saat mode gelap */
+body.contrast-mode #starburstPolygon,
+body.dark-mode #starburstPolygon {
+  fill: #2A2118;
+  stroke: rgba(255, 160, 0, 0.45);
+  stroke-width: 1.5;
+}
+
+/* Marquee di mode gelap: ubah warna tulisan & bintangnya */
+body.contrast-mode .marquee-banner,
+body.dark-mode .marquee-banner {
+  background: #0D0A07;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.contrast-mode .marquee-item,
+body.dark-mode .marquee-item {
+  color: var(--accent-amber);
+}
+
+body.contrast-mode .marquee-star,
+body.dark-mode .marquee-star {
+  color: #FBF7EE;
+}
