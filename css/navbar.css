@@ -1,5 +1,5 @@
 .navbar-wrap {
-  padding: 20px 24px 0;
+  padding: 16px 24px 0;
   display: flex;
   justify-content: center;
   position: sticky;
@@ -9,19 +9,17 @@
 
 .navbar {
   width: 100%;
-  max-width: 960px;
-  background: rgba(24, 18, 11, 0.72);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #FFFFFF;
-  border-radius: 999px;
-  padding: 8px 10px 8px 12px;
+  max-width: 1040px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
+  border-radius: var(--radius-card);
+  padding: 8px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  box-shadow: 0 10px 28px rgba(24, 18, 11, 0.14);
+  box-shadow: var(--shadow-subtle);
 }
 
 .brand {
@@ -29,17 +27,18 @@
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: #FFFFFF;
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.015em;
 }
 
 .brand-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #FFFFFF;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -53,33 +52,40 @@
 }
 
 .brand-fallback {
-  color: var(--ink-dark);
-  font-weight: 800;
-  font-size: 0.95rem;
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
 .brand-dot {
-  color: var(--accent-amber);
+  color: var(--accent);
 }
 
 .nav-links {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
 }
 
 .nav-link {
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
   font-weight: 500;
-  transition: color 0.2s ease;
+  padding: 6px 8px;
+  border-radius: var(--radius-control);
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--accent-amber);
+  color: var(--ink-primary);
+  background: var(--surface-subtle);
+}
+
+.nav-link.active {
+  color: var(--accent);
 }
 
 .nav-actions {
@@ -89,48 +95,46 @@
 }
 
 .theme-toggle {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-subtle);
+  color: var(--ink-primary);
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .theme-toggle:hover {
-  background: rgba(255, 255, 255, 0.16);
-  transform: rotate(-12deg);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .btn-lets-talk {
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink-dark);
+  background: var(--accent);
+  color: #181410;
   font-size: 0.85rem;
-  font-weight: 700;
-  padding: 9px 18px;
-  border-radius: 999px;
-  transition: background 0.2s ease, transform 0.15s ease;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-control);
+  transition: background-color 0.15s ease;
   white-space: nowrap;
 }
 
 .btn-lets-talk:hover {
-  background: var(--accent-amber);
-  color: var(--ink-dark);
-  transform: translateY(-1px);
+  background: var(--accent-hover);
 }
 
 .menu-toggle {
   display: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: transparent;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-subtle);
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -140,7 +144,7 @@
 
 .menu-toggle span {
   width: 16px;
-  height: 2px;
-  background: #FFFFFF;
+  height: 1.5px;
+  background: var(--ink-primary);
   border-radius: 2px;
 }

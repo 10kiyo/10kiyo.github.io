@@ -6,12 +6,12 @@ const KIYO_PORTFOLIO = {
       url: "https://sistem-cms.vercel.app/si-taqwa",
       cta: "Buka Portal SI-TAQWA",
       description:
-        "Situs resmi dan pusat layanan digital terintegrasi (SSO) yang menyatukan penerimaan murid baru (SPMB), akademik & rapor digital, presensi, jurnal harian, hingga administrasi sekolah.",
+        "Situs prototipe dan pusat layanan digital terintegrasi (SSO) yang menyatukan sistem penerimaan murid baru (SPMB), akademik & rapor digital, presensi, jurnal harian, hingga administrasi sekolah.",
     },
     {
       title: "WorkGrid - Collaborative Kanban",
       badge: "Realtime SaaS",
-      url: "https://work-grid-liard.vercel.app",
+      url: "https://work-grid.ekiyogawanto.my.id",
       cta: "Coba Demo WorkGrid",
       description:
         "Aplikasi manajemen proyek berbasis Kanban dengan sinkronisasi Supabase Realtime, drag-and-drop, filter prioritas, serta isolasi multi-tenant Row Level Security (RLS).",

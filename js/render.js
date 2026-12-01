@@ -1,60 +1,283 @@
-function formatProjectTitle(title) {
-  return title.replace(/(SI[–-]TAQWA)/gi, '<span class="nowrap">$1</span>');
-}
-
-function renderKiyoSections() {
-  const iconSvgMap = {
-    Email:
-      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
-    LinkedIn:
-      '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>',
-    Instagram:
-      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
-    YouTube:
-      '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.5 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>',
-    Letterboxd:
-      '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><circle cx="7" cy="12" r="4"/><circle cx="12" cy="12" r="4" fill-opacity="0.7"/><circle cx="17" cy="12" r="4" fill-opacity="0.45"/></svg>',
-    Strava:
-      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
-  };
-
-  if (typeof KIYO_PORTFOLIO === "undefined") return;
-
-  const heroSocialIcons = document.getElementById("heroSocialIcons");
-  if (heroSocialIcons && heroSocialIcons.dataset.rendered !== "true") {
-    heroSocialIcons.innerHTML = KIYO_PORTFOLIO.contacts
-      .map((c) => {
-        const ext = c.url.startsWith("http")
-          ? 'target="_blank" rel="noreferrer"'
-          : "";
-        return `<a href="${c.url}" ${ext} class="social-btn" aria-label="${c.label} — ${c.handle}" title="${c.label} (${c.handle})">${iconSvgMap[c.label] || c.label[0]}</a>`;
-      })
-      .join("");
-    heroSocialIcons.dataset.rendered = "true";
+(function () {
+  function getPortfolioData() {
+    if (typeof KIYO_PORTFOLIO !== "undefined" && KIYO_PORTFOLIO) {
+      return KIYO_PORTFOLIO;
+    }
+    if (window.KIYO_PORTFOLIO) {
+      return window.KIYO_PORTFOLIO;
+    }
+    return null;
   }
 
-  const projectsGrid = document.getElementById("projectsGrid");
-  if (projectsGrid && projectsGrid.dataset.rendered !== "true") {
-    projectsGrid.innerHTML = KIYO_PORTFOLIO.projects
-      .map(
-        (item) => `
-          <article class="project-card">
-            <div>
-              <span class="project-badge">${item.badge}</span>
-              <h3>${formatProjectTitle(item.title)}</h3>
-              <p>${item.description}</p>
-            </div>
-            <a href="${item.url}" target="_blank" rel="noreferrer" class="project-link">
-              <span>${item.cta}</span><span aria-hidden="true">↗</span>
-            </a>
-          </article>
-        `,
-      )
-      .join("");
-    projectsGrid.dataset.rendered = "true";
-  }
-}
+  function createSvgIcon(paths, size = 16) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", String(size));
+    svg.setAttribute("height", String(size));
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.75");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
 
-renderKiyoSections();
-document.addEventListener("DOMContentLoaded", renderKiyoSections);
-document.addEventListener("partials:loaded", renderKiyoSections);
+    paths.forEach((d) => {
+      const path = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "path",
+      );
+      path.setAttribute("d", d);
+      svg.appendChild(path);
+    });
+
+    return svg;
+  }
+
+  function appendContactIcon(link, item) {
+    const key = String(item.label || "").toLowerCase();
+
+    if (key.includes("email") || key.includes("mail")) {
+      link.appendChild(
+        createSvgIcon([
+          "M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z",
+          "m22 6-10 7L2 6",
+        ]),
+      );
+    } else if (key.includes("linkedin")) {
+      link.appendChild(
+        createSvgIcon([
+          "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z",
+          "M2 9h4v12H2z",
+          "M4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+        ]),
+      );
+    } else if (key.includes("instagram")) {
+      link.appendChild(
+        createSvgIcon([
+          "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z",
+          "M17.5 6.5h.01",
+          "M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2z",
+        ]),
+      );
+    } else if (key.includes("youtube")) {
+      link.appendChild(
+        createSvgIcon([
+          "M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z",
+          "m9.75 15.02 5.75-3.27-5.75-3.27v6.54z",
+        ]),
+      );
+    } else if (key.includes("letterboxd")) {
+      link.appendChild(
+        createSvgIcon([
+          "M7.5 12m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0",
+          "M12 12m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0",
+          "M16.5 12m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0",
+        ]),
+      );
+    } else if (key.includes("strava")) {
+      link.appendChild(
+        createSvgIcon([
+          "m15 3 4 8h-3l-1-2.2L14 11h-3l4-8z",
+          "m9 11 2.5 5L14 11h2.5L11.5 21 6.5 11H9z",
+        ]),
+      );
+    } else {
+      const span = document.createElement("span");
+      span.style.fontSize = "0.72rem";
+      span.style.fontWeight = "600";
+      span.textContent = (item.label || "?").slice(0, 2).toUpperCase();
+      link.appendChild(span);
+    }
+  }
+
+  function renderSocialIcons() {
+    const container = document.getElementById("heroSocialIcons");
+    const data = getPortfolioData();
+    const contacts = data && Array.isArray(data.contacts) ? data.contacts : [];
+    if (!container || contacts.length === 0) return false;
+
+    container.innerHTML = "";
+
+    contacts.forEach((item) => {
+      const url = item.url || "#home";
+      const isMail = url.startsWith("mailto:");
+      const isExternal = !isMail && /^https?:\/\//i.test(url);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.className = "social-btn";
+
+      const titleText = item.handle
+        ? `${item.label} (${item.handle})`
+        : item.label;
+      link.setAttribute("aria-label", titleText);
+      link.setAttribute("title", titleText);
+
+      if (isExternal) {
+        link.target = "_blank";
+        link.rel = "noreferrer";
+      }
+
+      appendContactIcon(link, item);
+      container.appendChild(link);
+    });
+
+    return true;
+  }
+
+  function getProjectRows(project) {
+    const titleKey = String(project.title || "").toLowerCase();
+
+    if (titleKey.includes("si-taqwa")) {
+      return [
+        { label: "Fokus", value: "SSO, SPMB & Rapor" },
+        { label: "Platform", value: "Web Portal" },
+        { label: "Status", value: "Aktif" },
+      ];
+    }
+
+    if (titleKey.includes("workgrid")) {
+      return [
+        { label: "Fokus", value: "Kanban & Multi-tenant" },
+        { label: "Stack", value: "Supabase Realtime" },
+        { label: "Status", value: "Live Demo" },
+      ];
+    }
+
+    if (titleKey.includes("deskspace")) {
+      return [
+        { label: "Fokus", value: "2D Canvas & Wave" },
+        { label: "Stack", value: "HTML5 & Realtime" },
+        { label: "Status", value: "Aktif" },
+      ];
+    }
+
+    if (titleKey.includes("galeri warna")) {
+      return [
+        { label: "Fokus", value: "Pameran Seni 3D" },
+        { label: "Platform", value: "Web Browser" },
+        { label: "Status", value: "Aktif" },
+      ];
+    }
+
+    return [
+      { label: "Fokus", value: project.badge || "Sistem Digital" },
+      { label: "Platform", value: "Web App" },
+      { label: "Status", value: "Aktif" },
+    ];
+  }
+
+  function renderProjects() {
+    const grid = document.getElementById("projectsGrid");
+    const data = getPortfolioData();
+    const projects = data && Array.isArray(data.projects) ? data.projects : [];
+    if (!grid || projects.length === 0) return false;
+
+    grid.innerHTML = "";
+
+    projects.forEach((project) => {
+      const card = document.createElement("article");
+      card.className = "project-card";
+
+      const topBlock = document.createElement("div");
+      topBlock.className = "project-main";
+
+      if (project.badge) {
+        const badge = document.createElement("span");
+        badge.className = "project-badge";
+        badge.textContent = project.badge;
+        topBlock.appendChild(badge);
+      }
+
+      const title = document.createElement("h3");
+      title.textContent = project.title;
+      topBlock.appendChild(title);
+
+      const desc = document.createElement("p");
+      desc.textContent = project.description;
+      topBlock.appendChild(desc);
+
+      const bottomBlock = document.createElement("div");
+      bottomBlock.className = "project-footer-group";
+
+      const table = document.createElement("dl");
+      table.className = "project-meta-table";
+
+      getProjectRows(project).forEach((row) => {
+        const itemRow = document.createElement("div");
+        itemRow.className = "project-meta-row";
+
+        const dt = document.createElement("dt");
+        dt.textContent = row.label;
+
+        const dd = document.createElement("dd");
+        dd.textContent = row.value;
+
+        itemRow.appendChild(dt);
+        itemRow.appendChild(dd);
+        table.appendChild(itemRow);
+      });
+
+      const link = document.createElement("a");
+      link.className = "project-link";
+      link.href = project.url || "#projects";
+
+      if (/^https?:\/\//i.test(link.href)) {
+        link.target = "_blank";
+        link.rel = "noreferrer";
+      }
+
+      const linkText = document.createElement("span");
+      linkText.textContent = project.cta || "Buka Proyek";
+
+      const arrow = document.createElement("span");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+
+      link.appendChild(linkText);
+      link.appendChild(arrow);
+
+      bottomBlock.appendChild(table);
+      bottomBlock.appendChild(link);
+
+      card.appendChild(topBlock);
+      card.appendChild(bottomBlock);
+
+      grid.appendChild(card);
+    });
+
+    return true;
+  }
+
+  function initRender() {
+    renderSocialIcons();
+    renderProjects();
+  }
+
+  document.addEventListener("partials:loaded", initRender);
+  window.addEventListener("load", initRender);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRender);
+  } else {
+    initRender();
+  }
+
+  if (typeof MutationObserver !== "undefined") {
+    const observer = new MutationObserver(() => {
+      const social = document.getElementById("heroSocialIcons");
+      if (social && social.children.length === 0) {
+        renderSocialIcons();
+      }
+
+      const grid = document.getElementById("projectsGrid");
+      if (grid && grid.children.length === 0) {
+        renderProjects();
+      }
+    });
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+    });
+  }
+})();

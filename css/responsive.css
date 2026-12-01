@@ -5,12 +5,6 @@
     min-height: auto;
   }
 
-  .bg-stripes {
-    top: 195px;
-    transform: translate(-50%, -50%);
-    width: min(460px, 94vw);
-  }
-
   .left-widgets,
   .right-widgets {
     padding: 0;
@@ -21,7 +15,7 @@
 
   .social-icons-wrap {
     max-width: 100%;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
   }
@@ -53,15 +47,17 @@
   .nav-links {
     display: none;
     position: absolute;
-    top: calc(100% + 10px);
+    top: calc(100% + 8px);
     left: 24px;
     right: 24px;
-    background: var(--ink-dark);
+    background: var(--surface-card);
+    border: 1px solid var(--border-hairline);
     flex-direction: column;
-    padding: 18px;
-    border-radius: 24px;
-    gap: 14px;
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+    align-items: stretch;
+    padding: 12px;
+    border-radius: var(--radius-card);
+    gap: 8px;
+    box-shadow: var(--shadow-subtle);
   }
 
   .nav-links.open {
@@ -81,19 +77,18 @@
 
 @media (max-width: 480px) {
   .hero {
-    padding: 20px 18px 36px;
+    padding: 20px 16px 32px;
   }
 
   .headline-row {
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
 
   .hero-title {
     font-size: 1.85rem;
     gap: 8px;
-    flex-wrap: nowrap;
-    white-space: nowrap;
+    flex-wrap: wrap;
   }
 
   .btn-lets-talk {
@@ -101,21 +96,12 @@
   }
 
   .portrait-frame {
-    width: 255px;
-    height: 315px;
-  }
-
-  .bg-stripes {
-    top: 165px;
-    width: min(380px, 92vw);
+    width: 280px;
+    height: 340px;
   }
 
   .social-btn {
-    width: 32px;
-    height: 32px;
-  }
-
-  .accent-spark {
-    display: none;
+    width: 34px;
+    height: 34px;
   }
 }

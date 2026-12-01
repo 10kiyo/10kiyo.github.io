@@ -1,29 +1,38 @@
 :root {
-  --bg-cream: #FBF9F4;
-  --bg-grid: rgba(24, 18, 11, 0.03);
-  --ink-dark: #18120B;
-  --ink-muted: #5A534A;
-  --accent-amber: #FFA000;
-  --accent-amber-hover: #F29300;
-  --surface-white: #FFFFFF;
-  --border-soft: #E7E2D8;
-  --shadow-soft: 0 12px 32px rgba(24, 18, 11, 0.08);
+  --bg-page: #F7F4EE;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #EFECE5;
+  --ink-primary: #181410;
+  --ink-secondary: #4E473F;
+  --ink-muted: #766E64;
+  --accent: #C97A00;
+  --accent-hover: #AD6800;
+  --accent-soft: rgba(201, 122, 0, 0.12);
+  --border-hairline: rgba(24, 20, 16, 0.1);
+  --shadow-subtle: 0 8px 24px rgba(24, 20, 16, 0.06);
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-panel: 22px;
 }
 
 body.contrast-mode,
 body.dark-mode {
-  --bg-cream: #120E09;
-  --bg-grid: rgba(255, 255, 255, 0.04);
-  --ink-dark: #FBF7EE;
-  --ink-muted: #C2B8A6;
-  --accent-amber: #FFA000;
-  --accent-amber-hover: #FFB32C;
-  --surface-white: #1C1610;
-  --border-soft: rgba(255, 255, 255, 0.12);
-  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --bg-page: #141210;
+  --surface-card: #1C1916;
+  --surface-subtle: #24201C;
+  --ink-primary: #F4F0E8;
+  --ink-secondary: #C5BEB2;
+  --ink-muted: #8E867B;
+  --accent: #E09B2D;
+  --accent-hover: #EAA940;
+  --accent-soft: rgba(224, 155, 45, 0.14);
+  --border-hairline: rgba(244, 240, 232, 0.09);
+  --shadow-subtle: 0 8px 24px rgba(0, 0, 0, 0.36);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -31,20 +40,32 @@ body.dark-mode {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 104px;
+  scroll-padding-top: 96px;
 }
 
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--bg-cream);
-  background-image:
-    linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
-  background-size: 96px 96px;
-  color: var(--ink-dark);
+  font-weight: 400;
+  line-height: 1.6;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
   min-height: 100vh;
   overflow-x: hidden;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .page-wrapper {
@@ -52,76 +73,4 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-}
-
-body.contrast-mode .cta-pill-group,
-body.dark-mode .cta-pill-group {
-  background: var(--surface-white);
-  border-color: var(--accent-amber);
-}
-
-body.contrast-mode .social-btn,
-body.dark-mode .social-btn,
-body.contrast-mode .chip-dark,
-body.dark-mode .chip-dark,
-body.contrast-mode .btn-circle-arrow,
-body.dark-mode .btn-circle-arrow {
-  background: #FBF7EE;
-  color: #120E09;
-}
-
-/* Efek hover tombol sosial media saat mode gelap */
-body.contrast-mode .social-btn:hover,
-body.dark-mode .social-btn:hover {
-  background: var(--accent-amber);
-  color: #120E09;
-  transform: translateY(-2px);
-}
-
-/* Pill kualifikasi saat mode gelap */
-body.contrast-mode .qualification-list a,
-body.dark-mode .qualification-list a {
-  background: #FBF7EE;
-  color: #120E09;
-}
-
-body.contrast-mode .qualification-list a:hover,
-body.dark-mode .qualification-list a:hover {
-  background: var(--accent-amber);
-  color: #120E09;
-}
-
-body.contrast-mode .bg-stripes path,
-body.dark-mode .bg-stripes path {
-  stroke: #241C13;
-}
-
-/* Pill di navbar saat mode gelap */
-body.contrast-mode .btn-lets-talk,
-body.dark-mode .btn-lets-talk {
-  background: var(--accent-amber);
-  color: #120E09;
-}
-
-body.contrast-mode .btn-lets-talk:hover,
-body.dark-mode .btn-lets-talk:hover {
-  background: var(--accent-amber-hover);
-  color: #120E09;
-}
-
-/* Marquee di mode gelap: ubah warna tulisan & bintangnya */
-body.contrast-mode .marquee-banner,
-body.dark-mode .marquee-banner {
-  background: #0D0A07;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-body.contrast-mode .marquee-item,
-body.dark-mode .marquee-item {
-  color: var(--accent-amber);
-}
-
-body.contrast-mode .marquee-star,
-body.dark-mode .marquee-star {
-  color: #FBF7EE;
 }
