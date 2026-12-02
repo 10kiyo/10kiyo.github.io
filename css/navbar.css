@@ -115,17 +115,18 @@
 .btn-lets-talk {
   text-decoration: none;
   background: var(--accent);
-  color: #181410;
+  color: var(--on-accent, #FFFFFF);
   font-size: 0.85rem;
   font-weight: 600;
   padding: 8px 14px;
   border-radius: var(--radius-control);
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
   white-space: nowrap;
 }
 
 .btn-lets-talk:hover {
   background: var(--accent-hover);
+  color: var(--on-accent, #FFFFFF);
 }
 
 .menu-toggle {

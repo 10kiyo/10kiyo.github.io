@@ -33,6 +33,28 @@
     return svg;
   }
 
+  function createSolidSvgIcon(shapes, size = 16) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", String(size));
+    svg.setAttribute("height", String(size));
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("aria-hidden", "true");
+
+    shapes.forEach((shape) => {
+      const el = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        shape.tag,
+      );
+      Object.entries(shape.attrs).forEach(([attr, val]) => {
+        el.setAttribute(attr, String(val));
+      });
+      svg.appendChild(el);
+    });
+
+    return svg;
+  }
+
   function appendContactIcon(link, item) {
     const key = String(item.label || "").toLowerCase();
 
@@ -45,10 +67,45 @@
       );
     } else if (key.includes("linkedin")) {
       link.appendChild(
-        createSvgIcon([
-          "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z",
-          "M2 9h4v12H2z",
-          "M4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+        createSolidSvgIcon([
+          {
+            tag: "rect",
+            attrs: {
+              x: "3",
+              y: "3",
+              width: "18",
+              height: "18",
+              rx: "4",
+              fill: "currentColor",
+            },
+          },
+          {
+            tag: "circle",
+            attrs: {
+              cx: "8.1",
+              cy: "8.1",
+              r: "1.45",
+              fill: "var(--surface-card)",
+            },
+          },
+          {
+            tag: "rect",
+            attrs: {
+              x: "6.85",
+              y: "10.6",
+              width: "2.5",
+              height: "6.9",
+              rx: "0.6",
+              fill: "var(--surface-card)",
+            },
+          },
+          {
+            tag: "path",
+            attrs: {
+              d: "M11.15 10.6h2.4v1.05c.38-.68 1.22-1.22 2.4-1.22 1.85 0 2.65 1.15 2.65 3.1v3.87h-2.5v-3.45c0-.95-.38-1.52-1.22-1.52-.72 0-1.18.48-1.33 1.05-.05.16-.05.38-.05.6v3.37h-2.35V10.6Z",
+              fill: "var(--surface-card)",
+            },
+          },
         ]),
       );
     } else if (key.includes("instagram")) {
@@ -61,24 +118,123 @@
       );
     } else if (key.includes("youtube")) {
       link.appendChild(
-        createSvgIcon([
-          "M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z",
-          "m9.75 15.02 5.75-3.27-5.75-3.27v6.54z",
+        createSolidSvgIcon([
+          {
+            tag: "rect",
+            attrs: {
+              x: "2.5",
+              y: "5",
+              width: "19",
+              height: "14",
+              rx: "4.2",
+              fill: "currentColor",
+            },
+          },
+          {
+            tag: "path",
+            attrs: {
+              d: "m10.2 8.9 5.3 3.1-5.3 3.1V8.9Z",
+              fill: "var(--surface-card)",
+            },
+          },
         ]),
       );
     } else if (key.includes("letterboxd")) {
       link.appendChild(
-        createSvgIcon([
-          "M7.5 12m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0",
-          "M12 12m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0",
-          "M16.5 12m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0",
+        createSolidSvgIcon([
+          {
+            tag: "circle",
+            attrs: {
+              cx: "6.4",
+              cy: "12",
+              r: "3.7",
+              fill: "currentColor",
+              opacity: "0.78",
+            },
+          },
+          {
+            tag: "circle",
+            attrs: {
+              cx: "17.6",
+              cy: "12",
+              r: "3.7",
+              fill: "currentColor",
+              opacity: "0.58",
+            },
+          },
+          {
+            tag: "circle",
+            attrs: {
+              cx: "12",
+              cy: "12",
+              r: "3.7",
+              fill: "currentColor",
+            },
+          },
         ]),
       );
     } else if (key.includes("strava")) {
       link.appendChild(
-        createSvgIcon([
-          "m15 3 4 8h-3l-1-2.2L14 11h-3l4-8z",
-          "m9 11 2.5 5L14 11h2.5L11.5 21 6.5 11H9z",
+        createSolidSvgIcon([
+          {
+            tag: "path",
+            attrs: {
+              d: "M10.4 4.2 5.4 13.8h3.1l1.9-3.7 1.9 3.7h3L10.4 4.2Z",
+              fill: "currentColor",
+            },
+          },
+          {
+            tag: "path",
+            attrs: {
+              d: "m13.5 13.8 1.6 3.3 1.6-3.3h2.6l-4.2 8.2-4.2-8.2h2.6Z",
+              fill: "currentColor",
+              opacity: "0.72",
+            },
+          },
+        ]),
+      );
+    } else if (key.includes("spotify")) {
+      link.appendChild(
+        createSolidSvgIcon([
+          {
+            tag: "circle",
+            attrs: {
+              cx: "12",
+              cy: "12",
+              r: "9.5",
+              fill: "currentColor",
+            },
+          },
+          {
+            tag: "path",
+            attrs: {
+              d: "M7.5 9.7c3-.7 6.2-.5 9 1.1",
+              fill: "none",
+              stroke: "var(--surface-card)",
+              "stroke-width": "1.7",
+              "stroke-linecap": "round",
+            },
+          },
+          {
+            tag: "path",
+            attrs: {
+              d: "M8.2 12.4c2.5-.6 5.2-.4 7.5.9",
+              fill: "none",
+              stroke: "var(--surface-card)",
+              "stroke-width": "1.55",
+              "stroke-linecap": "round",
+            },
+          },
+          {
+            tag: "path",
+            attrs: {
+              d: "M8.9 15c2-.5 4.1-.3 6 .7",
+              fill: "none",
+              stroke: "var(--surface-card)",
+              "stroke-width": "1.45",
+              "stroke-linecap": "round",
+            },
+          },
         ]),
       );
     } else {

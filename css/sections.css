@@ -134,7 +134,7 @@
 .qualification-list a:hover {
   background: var(--accent-soft);
   border-color: var(--accent);
-  color: var(--ink-primary);
+  color: var(--ink-secondary);
 }
 
 body.contrast-mode .section-card,

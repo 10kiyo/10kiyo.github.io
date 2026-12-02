@@ -34,13 +34,13 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
-  box-shadow: var(--shadow-subtle), 0 10px 24px rgba(201, 122, 0, 0.08);
+  box-shadow: var(--shadow-subtle), 0 10px 24px rgba(23, 44, 84, 0.08);
   transition: border-color 0.15s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .project-card:hover {
   border-color: var(--accent);
-  box-shadow: var(--shadow-subtle), 0 14px 28px rgba(201, 122, 0, 0.14);
+  box-shadow: var(--shadow-subtle), 0 14px 28px rgba(23, 44, 84, 0.14);
   transform: translateY(-2px);
 }
 
@@ -150,13 +150,13 @@ body.dark-mode .project-card {
   background: var(--surface-card);
   border-color: var(--border-hairline);
   border-top: 2.5px solid var(--accent);
-  box-shadow: var(--shadow-subtle), 0 10px 24px rgba(224, 155, 45, 0.1);
+  box-shadow: var(--shadow-subtle), 0 10px 24px rgba(59, 130, 246, 0.12);
 }
 
 body.contrast-mode .project-card:hover,
 body.dark-mode .project-card:hover {
   border-color: var(--accent);
-  box-shadow: var(--shadow-subtle), 0 14px 28px rgba(224, 155, 45, 0.16);
+  box-shadow: var(--shadow-subtle), 0 14px 28px rgba(59, 130, 246, 0.18);
 }
 
 body.contrast-mode .project-badge,
