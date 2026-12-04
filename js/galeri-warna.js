@@ -6,7 +6,7 @@
       badge: "Ruang 3D Interaktif",
       title: "Menjelajahi Lukisan di Ruang Pameran 3D",
       desc: "Karya lukisan terpajang berderet pada dinding galeri dengan lantai kayu dan navigasi bantu seperti Pemandu, Denah Full, serta tombol kembali ke Landing Page.",
-      src: "assets/floor-galeri.webp",
+      src: "../assets/floor-galeri.webp",
       alt: "Ruang pameran 3D Galeri Warna dengan karya lukisan terpajang",
       caption:
         "Ruang pameran 3D interaktif tempat pengunjung menelusuri karya lukisan secara langsung.",
@@ -18,7 +18,7 @@
       badge: "Interaksi Ruang",
       title: "Meja Resepsionis & Aksi Ambil Buku",
       desc: "Pengunjung disambut di area resepsionis ruang 3D dengan titik interaksi 'Ambil Buku' untuk membuka informasi kurasi dan panduan pameran.",
-      src: "assets/receptionist-galeri.webp",
+      src: "../assets/receptionist-galeri.webp",
       alt: "Meja resepsionis di ruang 3D dengan tombol interaksi Ambil Buku",
       caption:
         "Meja resepsionis di ruang 3D yang menghubungkan pengunjung dengan buku panduan pameran.",
@@ -30,7 +30,7 @@
       badge: "Kurasi Pameran",
       title: "Buku Panduan, Kurasi & Daftar Karya",
       desc: "Menyajikan ringkasan kurasi pameran, jadwal tayang, jumlah ruang dan karya, angkatan yang terlibat, serta daftar karya yang bisa langsung dituju.",
-      src: "assets/guestbook-popup-detail-galeri.webp",
+      src: "../assets/guestbook-popup-detail-galeri.webp",
       alt: "Buku panduan dan kurasi pameran Papua Bukan Tanah Kosong",
       caption:
         "Buku panduan dan kurasi pameran yang merangkum tema, angkatan, dan daftar karya.",
@@ -42,7 +42,7 @@
       badge: "Identitas Pengunjung",
       title: "Buku Tamu Sebelum Masuk Ruang 3D",
       desc: "Memungkinkan pengunjung memilih peran—Murid / Orang Tua, Guru, atau Tamu Umum—dan memasukkan nama panggilan sebelum memasuki ruang 3D.",
-      src: "assets/guestbook-galeri.webp",
+      src: "../assets/guestbook-galeri.webp",
       alt: "Modal Buku Tamu Pameran sebelum masuk ke ruang 3D",
       caption:
         "Buku tamu pameran untuk mencatat peran dan nama pengunjung sebelum masuk ruang 3D.",

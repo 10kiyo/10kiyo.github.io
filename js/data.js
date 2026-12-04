@@ -28,7 +28,7 @@ const KIYO_PORTFOLIO = {
       title: "Galeri Warna - 3D Virtual Gallery",
       badge: "3D Virtual Gallery",
       url: "https://galeri.ekiyogawanto.my.id",
-      detailUrl: "galeri-warna.html",
+      detailUrl: "galeri-warna/",
       cta: "Jelajah Ruang 3D Virtual Galeri",
       detailCta: "Lihat Detail Proyek",
       description:
