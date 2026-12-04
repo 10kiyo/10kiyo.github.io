@@ -18,8 +18,42 @@ const KIYO_SUN_ICON = `
   </svg>
 `;
 
+const KIYO_THEME_STORAGE_KEY = "kiyo_theme_mode";
+
+function readStoredKiyoTheme() {
+  try {
+    return localStorage.getItem(KIYO_THEME_STORAGE_KEY);
+  } catch (err) {
+    return null;
+  }
+}
+
+function writeStoredKiyoTheme(isDark) {
+  try {
+    localStorage.setItem(KIYO_THEME_STORAGE_KEY, isDark ? "dark" : "light");
+  } catch (err) {
+    // Abaikan jika storage diblokir browser
+  }
+}
+
+function applyKiyoThemeState(isDark, persist = false) {
+  if (!document.body) return;
+
+  document.body.classList.toggle("contrast-mode", isDark);
+  if (!isDark) {
+    document.body.classList.remove("dark-mode");
+  }
+
+  if (persist) {
+    writeStoredKiyoTheme(isDark);
+  }
+
+  const themeToggle = document.getElementById("themeToggle");
+  syncKiyoThemeToggle(themeToggle);
+}
+
 function syncKiyoThemeToggle(themeToggle) {
-  if (!themeToggle) return;
+  if (!themeToggle || !document.body) return;
   const isDark =
     document.body.classList.contains("contrast-mode") ||
     document.body.classList.contains("dark-mode");
@@ -36,6 +70,11 @@ function syncKiyoThemeToggle(themeToggle) {
 }
 
 function initKiyoUi() {
+  const savedTheme = readStoredKiyoTheme();
+  if (savedTheme === "dark" || savedTheme === "light") {
+    applyKiyoThemeState(savedTheme === "dark", false);
+  }
+
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
@@ -65,8 +104,11 @@ function initKiyoUi() {
 
     if (themeToggle.dataset.bound !== "true") {
       themeToggle.addEventListener("click", () => {
-        document.body.classList.toggle("contrast-mode");
-        syncKiyoThemeToggle(themeToggle);
+        const nextIsDark = !(
+          document.body.classList.contains("contrast-mode") ||
+          document.body.classList.contains("dark-mode")
+        );
+        applyKiyoThemeState(nextIsDark, true);
       });
       themeToggle.dataset.bound = "true";
     }

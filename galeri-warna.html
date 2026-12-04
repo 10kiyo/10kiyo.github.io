@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri Warna - 3D Virtual Gallery | Eki Yogawanto (Kiyo)</title>
+  <meta
+    name="description"
+    content="Cerita dan detail proyek Galeri Warna, ruang pameran seni 3D interaktif di browser buatan Eki Yogawanto (Kiyo)."
+  />
+  <meta property="og:title" content="Galeri Warna - 3D Virtual Gallery | Kiyo" />
+  <meta
+    property="og:description"
+    content="Ruang pameran lukisan dan karya seni 3D yang ramah anak dan tamu umum, lengkap dengan buku tamu, meja resepsionis 3D, buku panduan kurasi, dan detail karya."
+  />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="logo-kiyo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/galeri-warna.css" />
+</head>
+<body class="gw-page">
+  <div class="page-wrapper">
+    <!-- Navigasi Utama -->
+    <header class="navbar-wrap">
+      <nav class="navbar" aria-label="Navigasi Utama">
+        <a href="index.html#home" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <img
+              src="logo-kiyo.webp"
+              alt="Logo Kiyo"
+              class="brand-logo-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+            />
+            <span class="brand-fallback" style="display: none;">K</span>
+          </span>
+          <span class="brand-text">Kiyo</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html#home" class="nav-link">Beranda</a></li>
+          <li><a href="index.html#qualifications" class="nav-link">Kualifikasi</a></li>
+          <li><a href="index.html#projects" class="nav-link active">Proyek</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Aktifkan mode gelap"
+            title="Aktifkan mode gelap"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <a href="index.html#about" class="btn-lets-talk">Tentang</a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="gw-main gw-container">
+      <nav class="gw-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html#home">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="index.html#projects">Proyek</a>
+        <span aria-hidden="true">/</span>
+        <span>Galeri Warna (3D Virtual Gallery)</span>
+      </nav>
+
+      <!-- Hero Proyek -->
+      <section class="gw-hero" aria-labelledby="gw-hero-title">
+        <div>
+          <span class="gw-pill">3D Virtual Gallery &bull; Pameran Seni Interaktif</span>
+          <h1 id="gw-hero-title">Galeri Warna</h1>
+          <p class="gw-hero-desc">
+            Ruang pameran seni 3D di browser tempat karya lukisan anak-anak, pameran tematik,
+            meja resepsionis, buku panduan kurasi, dan tombol apresiasi ketemu dalam satu alur
+            kunjungan yang santai dan gampang diikuti.
+          </p>
+
+          <div class="gw-hero-actions">
+            <a
+              class="gw-btn gw-btn-primary"
+              href="https://galeri.ekiyogawanto.my.id"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Kunjungi galeri.ekiyogawanto.my.id &#8599;
+            </a>
+            <a class="gw-btn gw-btn-secondary" href="#cuplikan-interaktif">
+              Lihat Cuplikan Ruang 3D
+            </a>
+            <a class="gw-btn gw-btn-secondary" href="index.html#projects">
+              &larr; Kembali ke Proyek
+            </a>
+          </div>
+
+          <div class="gw-meta-grid">
+            <div class="gw-meta-item">
+              <span class="gw-meta-label">Peran</span>
+              <span class="gw-meta-value">Konsep, 3D &amp; Web Dev</span>
+            </div>
+            <div class="gw-meta-item">
+              <span class="gw-meta-label">Platform</span>
+              <span class="gw-meta-value">Web Browser (3D)</span>
+            </div>
+            <div class="gw-meta-item">
+              <span class="gw-meta-label">Status</span>
+              <span class="gw-meta-value">Aktif</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gw-hero-media">
+          <img
+            src="assets/floor-galeri.webp"
+            alt="Ruang pameran 3D Galeri Warna dengan lukisan terpajang di dinding dan lantai kayu"
+          />
+          <div class="gw-hero-caption">
+            <span>Ruang Pameran 3D &bull; Segment 1: ARTMOSTFER</span>
+            <span>Interaktif</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cuplikan Interaktif -->
+      <section id="cuplikan-interaktif" class="gw-card" aria-labelledby="gw-stage-heading">
+        <div class="gw-section-head">
+          <div>
+            <div class="gw-eyebrow">Cuplikan Pengalaman</div>
+            <h2 id="gw-stage-heading" class="gw-section-title">Intip Alur &amp; Ruang di Dalamnya</h2>
+            <p class="gw-section-sub">
+              Klik tab di bawah buat lihat cara pengunjung masuk, ambil buku panduan, sampai
+              mengamati karya di ruang 3D.
+            </p>
+          </div>
+        </div>
+
+        <div id="gw-tabs" class="gw-tabs" role="tablist" aria-label="Pilihan Cuplikan Galeri Warna"></div>
+
+        <div class="gw-stage">
+          <div
+            id="gw-stage-frame"
+            class="gw-stage-frame"
+            title="Klik untuk memperbesar gambar"
+            role="button"
+            tabindex="0"
+            aria-label="Perbesar cuplikan aktif"
+          >
+            <img id="gw-stage-img" src="" alt="" />
+          </div>
+
+          <div class="gw-stage-info">
+            <div id="gw-stage-badge" class="gw-pill">Ruang 3D</div>
+            <h3 id="gw-stage-title"></h3>
+            <p id="gw-stage-desc"></p>
+            <div id="gw-stage-tags" class="gw-tag-list"></div>
+            <button
+              id="gw-open-lightbox-btn"
+              type="button"
+              class="gw-btn gw-btn-secondary"
+            >
+              Perbesar Cuplikan
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alur Kunjungan -->
+      <section class="gw-card" aria-labelledby="gw-flow-heading">
+        <div class="gw-section-head">
+          <div>
+            <div class="gw-eyebrow">Pengalaman Pengunjung</div>
+            <h2 id="gw-flow-heading" class="gw-section-title">Alur Main &amp; Kunjungan Pameran</h2>
+            <p class="gw-section-sub">
+              Dibikin biar siswa, orang tua, guru, dan tamu umum ngerasa lagi jalan-jalan beneran
+              di ruang pameran.
+            </p>
+          </div>
+        </div>
+
+        <div class="gw-steps">
+          <article class="gw-step">
+            <span class="gw-step-num">1</span>
+            <h3>Pilih Pameran &amp; Buku Tamu</h3>
+            <p>
+              Pengunjung pilih pameran yang lagi tayang, lalu isi nama dan peran (Murid/Orang Tua,
+              Guru, atau Tamu Umum) sebelum masuk ke ruang 3D.
+            </p>
+          </article>
+
+          <article class="gw-step">
+            <span class="gw-step-num">2</span>
+            <h3>Meja Resepsionis &amp; Buku Panduan</h3>
+            <p>
+              Ketemu meja resepsionis di ruang 3D dan klik ambil buku buat buka panduan, info
+              kurasi, angkatan peserta, dan daftar karya.
+            </p>
+          </article>
+
+          <article class="gw-step">
+            <span class="gw-step-num">3</span>
+            <h3>Jalan-Jalan di Ruang 3D</h3>
+            <p>
+              Lukisan dipajang rapi di dinding dengan lantai kayu, lengkap dengan tombol bantu kayak
+              Pemandu, Denah Full, dan balik ke Landing Page.
+            </p>
+          </article>
+
+          <article class="gw-step">
+            <span class="gw-step-num">4</span>
+            <h3>Baca Detail &amp; Kasih Apresiasi</h3>
+            <p>
+              Klik karya buat baca cerita kurator, ukuran, media lukis, lalu kasih reaksi apresiasi
+              biar karya anak-anak makin kerasa diapresiasi.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Pameran Tematik & Detail Karya -->
+      <section class="gw-card" aria-labelledby="gw-curated-heading">
+        <div class="gw-section-head">
+          <div>
+            <div class="gw-eyebrow">Kurasi &amp; Karya</div>
+            <h2 id="gw-curated-heading" class="gw-section-title">Pameran Tematik &amp; Detail Karya</h2>
+            <p class="gw-section-sub">
+              Satu galeri bisa nampung banyak tema pameran sekaligus nunjukin cerita di balik tiap
+              karya.
+            </p>
+          </div>
+        </div>
+
+        <div class="gw-grid-2">
+          <article class="gw-item-card">
+            <div
+              class="gw-thumb"
+              data-src="assets/exhibition-card-galeri.webp"
+              data-title="Daftar Pameran Tematik &amp; Koleksi"
+              data-caption="Menghadirkan berbagai pameran seperti Papua Bukan Tanah Kosong!, Posko Visual, Jaranan dan Kuda Lumping Rimbero, serta ARTMOSTFER."
+            >
+              <img
+                src="assets/exhibition-card-galeri.webp"
+                alt="Daftar pameran tematik Papua Bukan Tanah Kosong, Posko Visual, Jaranan dan Kuda Lumping Rimbero, dan ARTMOSTFER"
+              />
+            </div>
+            <div class="gw-item-body">
+              <span class="gw-item-badge">Pameran Tematik</span>
+              <h3 class="gw-item-title">Banyak Pameran dalam Satu Galeri</h3>
+              <p class="gw-item-desc">
+                Tiap pameran punya tema, jadwal tayang, jumlah ruang, dan angkatan yang beda-beda.
+                Mulai dari karya anak SD sampai pameran tematik seni dan budaya.
+              </p>
+              <div class="gw-item-meta">
+                <span>Contoh: Papua Bukan Tanah Kosong!</span>
+                <span aria-hidden="true">&bull;</span>
+                <span>ARTMOSTFER</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="gw-item-card">
+            <div
+              class="gw-thumb"
+              data-src="assets/art-exhibition-galeri.webp"
+              data-title="Detail Karya - Alma Thomas style - Sky and Earth"
+              data-caption="Menampilkan karya di ruang pameran beserta kurator, deskripsi, ukuran, media karya, dan tombol apresiasi."
+            >
+              <img
+                src="assets/art-exhibition-galeri.webp"
+                alt="Karya lukisan Alma Thomas style - Sky and Earth di ruang pameran Galeri Warna"
+              />
+            </div>
+            <div class="gw-item-body">
+              <span class="gw-item-badge">Apresiasi &amp; Kurasi</span>
+              <h3 class="gw-item-title">Cerita &amp; Info di Balik Karya</h3>
+              <p class="gw-item-desc">
+                Pengunjung nggak cuma ngeliat gambarnya aja, tapi juga bisa baca catatan kurasi,
+                ukuran, media karya, dan ngasih reaksi apresiasi.
+              </p>
+              <div class="gw-item-meta">
+                <span>Ukuran &amp; Media Karya</span>
+                <span aria-hidden="true">&bull;</span>
+                <span>Reaksi Apresiasi</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Catatan Pembuat -->
+      <section class="gw-card" aria-labelledby="gw-notes-heading">
+        <div class="gw-section-head">
+          <div>
+            <div class="gw-eyebrow">Catatan Pembuat</div>
+            <h2 id="gw-notes-heading" class="gw-section-title">Kenapa Proyek Ini Berarti Buat Aku</h2>
+          </div>
+        </div>
+
+        <div class="gw-reflection">
+          <div>
+            <p>
+              Galeri Warna muncul dari dua hal yang dekat sama keseharianku: latar seni rupa dan
+              pengalaman ngajar di kelas. Karya gambar anak-anak sering punya cerita seru, tapi
+              sering cepat kelewat kalau cuma masuk map atau ditempel sebentar di kelas.
+            </p>
+            <p>
+              Lewat ruang pameran 3D ini, karya mereka bisa dikurasi, dibuka lagi sama orang tua
+              atau pengunjung lain, dan diapresiasi dengan cara yang lebih hidup dan asyik.
+            </p>
+          </div>
+
+          <aside class="gw-highlight-box" aria-label="Ringkasan Nilai Proyek">
+            <p class="gw-highlight-quote">
+              &ldquo;Teknologi paling kerasa gunanya waktu bisa bikin karya orang lain, apalagi
+              anak-anak, lebih gampang dilihat, dimengerti, dan dihargai.&rdquo;
+            </p>
+            <p class="gw-highlight-caption">&mdash; Eki Yogawanto (Kiyo)</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" aria-label="Footer">
+      <div class="site-footer-inner">
+        <p class="site-footer-text">
+          <strong>Kiyo - Eki Yogawanto</strong>
+          <span class="footer-sep" aria-hidden="true">/</span>
+          <a href="index.html#home">Beranda</a>
+          <span class="footer-sep" aria-hidden="true">/</span>
+          <span>Hak cipta dilindungi</span>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div
+    id="gw-lightbox"
+    class="gw-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gw-lightbox-title"
+  >
+    <div class="gw-lightbox-box">
+      <div class="gw-lightbox-top">
+        <h3 id="gw-lightbox-title" class="gw-lightbox-title">Cuplikan</h3>
+        <button id="gw-lightbox-close" type="button" class="gw-close-btn">Tutup &#10005;</button>
+      </div>
+      <div class="gw-lightbox-img-wrap">
+        <img id="gw-lightbox-img" src="" alt="" />
+      </div>
+      <p id="gw-lightbox-caption" class="gw-lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="js/ui.js" defer></script>
+  <script src="js/galeri-warna.js" defer></script>
+</body>
+</html>

@@ -126,6 +126,12 @@
   white-space: nowrap;
 }
 
+.project-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .project-link {
   text-decoration: none;
   font-size: 0.85rem;
@@ -142,6 +148,13 @@
 
 .project-link:hover {
   color: var(--accent);
+}
+
+.project-link--secondary {
+  color: var(--accent);
+  font-size: 0.82rem;
+  min-height: 30px;
+  padding-top: 2px;
 }
 
 /* Mode Gelap / Kontras */

@@ -323,6 +323,37 @@
     ];
   }
 
+  function createProjectActionLink({
+    href,
+    text,
+    arrowChar,
+    isExternal,
+    isSecondary = false,
+  }) {
+    const link = document.createElement("a");
+    link.className = isSecondary
+      ? "project-link project-link--secondary"
+      : "project-link";
+    link.href = href;
+
+    if (isExternal) {
+      link.target = "_blank";
+      link.rel = "noreferrer";
+    }
+
+    const linkText = document.createElement("span");
+    linkText.textContent = text;
+
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = arrowChar;
+
+    link.appendChild(linkText);
+    link.appendChild(arrow);
+
+    return link;
+  }
+
   function renderProjects() {
     const grid = document.getElementById("projectsGrid");
     const data = getPortfolioData();
@@ -374,27 +405,38 @@
         table.appendChild(itemRow);
       });
 
-      const link = document.createElement("a");
-      link.className = "project-link";
-      link.href = project.url || "#projects";
+      const actionsWrap = document.createElement("div");
+      actionsWrap.className = "project-actions";
+      actionsWrap.style.display = "flex";
+      actionsWrap.style.flexDirection = "column";
+      actionsWrap.style.gap = "8px";
 
-      if (/^https?:\/\//i.test(link.href)) {
-        link.target = "_blank";
-        link.rel = "noreferrer";
+      if (project.detailUrl) {
+        const isDetailExternal = /^https?:\/\//i.test(project.detailUrl);
+        actionsWrap.appendChild(
+          createProjectActionLink({
+            href: project.detailUrl,
+            text: project.detailCta || "Lihat Detail Proyek",
+            arrowChar: isDetailExternal ? "↗" : "→",
+            isExternal: isDetailExternal,
+            isSecondary: true,
+          }),
+        );
       }
 
-      const linkText = document.createElement("span");
-      linkText.textContent = project.cta || "Buka Proyek";
-
-      const arrow = document.createElement("span");
-      arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "↗";
-
-      link.appendChild(linkText);
-      link.appendChild(arrow);
+      const targetUrl = project.url || "#projects";
+      const isMainExternal = /^https?:\/\//i.test(targetUrl);
+      actionsWrap.appendChild(
+        createProjectActionLink({
+          href: targetUrl,
+          text: project.cta || "Buka Proyek",
+          arrowChar: isMainExternal ? "↗" : "→",
+          isExternal: isMainExternal,
+        }),
+      );
 
       bottomBlock.appendChild(table);
-      bottomBlock.appendChild(link);
+      bottomBlock.appendChild(actionsWrap);
 
       card.appendChild(topBlock);
       card.appendChild(bottomBlock);

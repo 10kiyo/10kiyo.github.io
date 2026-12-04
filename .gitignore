@@ -1,2 +1,16 @@
+# macOS
 .DS_Store
-.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Dependencies / tool konversi lokal
+node_modules/
+package-lock.json
+package.json
+convert-webp.mjs
+convert-webp.sh
+
+# Editor & log sementara
+*.log
+.vscode/settings.json
