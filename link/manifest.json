@@ -1,0 +1,13 @@
+{
+  "name": "Link | Eki Yogawanto (Kiyo)",
+  "short_name": "Link-Eki",
+  "start_url": ".",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "assets/icons/logo-kiyo.webp",
+      "sizes": "640x640",
+      "type": "image/webp"
+    }
+  ]
+}
