@@ -37,36 +37,39 @@
 }
 
 .plain-icon-link svg {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   display: block;
   transform: scale(var(--s));
+  transition: transform 0.15s ease;
 }
 
 .plain-icon-link.icon-web svg,
 .plain-icon-link.icon-email svg {
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.3;
+  stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  width: 24px;
-  height: 24px;
 }
 
 .plain-icon-link:hover {
-  transform: translateY(-2px) scale(calc(var(--s) * 1.1));
-  filter: brightness(0.9);
+  transform: translateY(-2px);
+  filter: brightness(0.92);
 }
 
-/* Skala proporsional tiap ikon */
-.icon-web { color: #1e3a8a; --s: 1.05; }
-.icon-email { color: #dc2626; --s: 1.05; }
-.icon-linkedin { color: #0a66c2; --s: 1; }
+.plain-icon-link:hover svg {
+  transform: scale(calc(var(--s) * 1.08));
+}
+
+/* Penyesuaian skala optik agar bobot visual terlihat seimbang */
+.icon-web { color: #1e3a8a; --s: 0.96; }
+.icon-email { color: #dc2626; --s: 0.96; }
+.icon-linkedin { color: #0a66c2; --s: 0.98; }
 .icon-instagram { color: #db2777; --s: 1; }
-.icon-youtube { color: #dc2626; --s: 1.05; }
-.icon-ytmusic { color: #e11d48; --s: 1.02; }
+.icon-youtube { color: #dc2626; --s: 1.02; }
+.icon-ytmusic { color: #e11d48; --s: 1; }
 .icon-spotify { color: #16a34a; --s: 1; }
 .icon-pinterest { color: #e60023; --s: 1; }
-.icon-letterboxd { color: #059669; --s: 1.06; }
-.icon-strava { color: #ea580c; --s: 1.02; }
+.icon-letterboxd { color: #059669; --s: 1.12; }
+.icon-strava { color: #ea580c; --s: 1.06; }

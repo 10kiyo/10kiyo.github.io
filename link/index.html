@@ -1,6 +1,6 @@
 <!doctype html>
-  <html lang="id">
-    <head>
+<html lang="id">
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Link - Eki Yogawanto (Kiyo)</title>
@@ -8,6 +8,7 @@
     <!-- Ikon Layar Utama iOS & Android -->
     <link rel="apple-touch-icon" href="icons/logo-kiyo.webp" />
     <link rel="icon" type="image/webp" sizes="640x640" href="icons/logo-kiyo.webp" />
+    <link rel="preload" as="image" href="../assets/foto-kiyo.webp" fetchpriority="high" />
     <link rel="manifest" href="manifest.json" />
 
     <link rel="stylesheet" href="css/base.css" />
@@ -37,12 +38,11 @@
         <div class="header-content">
           <img
             class="avatar"
-            src="./foto-kiyo.webp"
+            src="../assets/foto-kiyo.webp"
             alt="Foto Eki Yogawanto (Kiyo)"
+            fetchpriority="high"
           />
-          <span class="badge"
-            >Guru Seni Rupa &amp; Pengembang Sistem Digital</span
-          >
+          <span class="badge">Guru Seni Rupa &amp; Pengembang Sistem Digital</span>
           <h1>Eki Yogawanto (Kiyo)</h1>
           <p class="bio">
             Mengajar seni rupa &amp; ekskul lukis di SDS Islam At-Taqwa
@@ -74,7 +74,7 @@
       <footer class="footer">link.ekiyogawanto.my.id</footer>
     </main>
 
-    <script src="./js/data.js"></script>
-    <script src="./js/main.js"></script>
+    <script src="../js/site-data.js" defer></script>
+    <script src="./js/main.js" defer></script>
   </body>
 </html>
