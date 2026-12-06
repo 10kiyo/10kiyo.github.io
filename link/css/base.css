@@ -1,0 +1,75 @@
+:root {
+  --bg: #eef2f7;
+  --navy-950: #091326;
+  --navy-900: #0f1e3a;
+  --navy-800: #172c54;
+  --navy-700: #1e3a6e;
+  --navy-100: #dbeafe;
+  --navy-50: #eff6ff;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(23, 44, 84, 0.16), transparent 45%),
+    radial-gradient(circle at top right, rgba(30, 58, 110, 0.14), transparent 45%),
+    radial-gradient(circle at bottom, rgba(15, 30, 58, 0.12), transparent 50%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px 56px;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 16px 18px 30px;
+  box-shadow: 0 20px 45px rgba(9, 19, 38, 0.1);
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  background: var(--navy-900);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(9, 19, 38, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--navy-800);
+}

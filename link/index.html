@@ -1,0 +1,80 @@
+<!doctype html>
+  <html lang="id">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Link - Eki Yogawanto (Kiyo)</title>
+
+    <!-- Ikon Layar Utama iOS & Android -->
+    <link rel="apple-touch-icon" href="icons/logo-kiyo.webp" />
+    <link rel="icon" type="image/webp" sizes="640x640" href="icons/logo-kiyo.webp" />
+    <link rel="manifest" href="manifest.json" />
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <link rel="stylesheet" href="css/icons.css" />
+    <link rel="stylesheet" href="css/cards.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <button
+          type="button"
+          class="share-btn"
+          id="share-page-btn"
+          aria-label="Bagikan halaman ini"
+          title="Bagikan link halaman ini"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+        </button>
+
+        <div class="header-content">
+          <img
+            class="avatar"
+            src="./foto-kiyo.webp"
+            alt="Foto Eki Yogawanto (Kiyo)"
+          />
+          <span class="badge"
+            >Guru Seni Rupa &amp; Pengembang Sistem Digital</span
+          >
+          <h1>Eki Yogawanto (Kiyo)</h1>
+          <p class="bio">
+            Mengajar seni rupa &amp; ekskul lukis di SDS Islam At-Taqwa
+            Rawamangun serta merancang aplikasi web &amp; galeri digital.
+          </p>
+        </div>
+      </header>
+
+      <div
+        class="toast"
+        id="share-toast"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <div class="section-label">Kontak &amp; Sosial</div>
+      <div class="icon-row" id="contact-row"></div>
+      <div class="icon-row" id="social-row"></div>
+
+      <div class="section-label">Profil, Kelas &amp; Pameran</div>
+      <div class="links" id="school-links"></div>
+
+      <div class="section-label">Katalog &amp; Modul Digital</div>
+      <div class="links" id="shop-links"></div>
+
+      <div class="section-label">Proyek &amp; Sistem Digital</div>
+      <div class="links" id="project-links"></div>
+
+      <footer class="footer">link.ekiyogawanto.my.id</footer>
+    </main>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
