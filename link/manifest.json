@@ -5,7 +5,7 @@
   "display": "standalone",
   "icons": [
     {
-      "src": "assets/icons/logo-kiyo.webp",
+      "src": "../assets/logo-kiyo.webp",
       "sizes": "640x640",
       "type": "image/webp"
     }
